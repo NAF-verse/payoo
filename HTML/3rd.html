@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payoo</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+     <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+
+    .font{
+        font-family :  "Outfit", sans-serif;
+
+    }
+    
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav flex justify-between  items-center py-[10px] px-[24px] font shadow-sm">
+            <div class="left flex gap-2">
+                <div class="logo">
+                <img src="../Payoo-MFS-Resources/assets/Group.png" class="w-[50px] h-[48px]" alt="">
+            </div>
+            <div class="amount">
+                <p class="text-[18px] font-bold">$<span id="available-amount">45000</span></p>
+                <p class="text-sm text-[#080808] opacity-50">Available Balance</p>
+            </div>
+            </div>
+            <div class="logOut ">
+                <button class="text-sm text-[#080808] opacity-50 px-3 py-[10px] shadow-md border rounded-[8px] hover:text-[#0874f2] hover:border-[#0874f2] hover:opacity-100" id="logOut"><i class="fa-solid fa-arrow-right-from-bracket rotate-180 mr-[5px]  "></i>Log out</button>
+            </div>
+        </div>
+    </header>
+    <main>
+        
+        <div class="welcome my-8 mx-6 font lg:text-center">
+            <p class="text-2xl font-bold mb-3">🔥 Welcome to Payoo!</p>
+            <p class="text-[16px] text-[#080808] opacity-50">Enjoy easy and convenient financial services with us. Cashout charge is low and </p>
+        </div>
+       
+        <div class="item grid grid-cols-3 m-6 gap-4 lg:w-[402px] lg:mx-auto ">
+            <!-- add money  -->
+            <button id="addMoney" class="item-1 hover:border-3 hover:border-[#0874f2] w-[123px] h-[90px] py-[10px] px-5 flex flex-col justify-center items-center box-border border-1 border-gray-400 rounded-xl">
+                <img src="../Payoo-MFS-Resources/assets/wallet1.png" alt="">
+                <p class="text-sm  text-[#080808] opacity-70">Add Money</p>
+            </button>
+            <!-- cashOut  -->
+            <button id="cashOut" class="item-2 hover:border-[#0874f2] hover:border-3 w-[123px] h-[90px] py-[10px] px-5 flex flex-col justify-center items-center box-border border-1 border-gray-400 rounded-xl">
+                <img src="../Payoo-MFS-Resources/assets/send1.png" alt="">
+                <p class="text-sm text-[#080808] opacity-70">Cashout</p>
+            </button>
+            <!-- transferMoney  -->
+            <button id="transferMoney" class="item-3 hover:border-[#0874f2] hover:border-3 w-[123px] h-[90px]  py-[10px] px-2 flex flex-col justify-center items-center box-border border-1 border-gray-400 rounded-xl">
+                <img src="../Payoo-MFS-Resources/assets/money1.png" alt="">
+                <p class="text-sm text-[#080808] opacity-70 ">Transfer Money</p>
+            </button>
+            <!-- get bonus  -->
+            <button id="getBonus" class="item-4 hover:border-[#0874f2] hover:border-3 w-[123px] h-[90px] py-[10px] px-5 flex flex-col justify-center items-center box-border border-1 border-gray-400 rounded-xl">
+                <img src="../Payoo-MFS-Resources/assets/bonus1.png" alt="">
+                <p class="text-sm text-[#080808] opacity-70">Get Bonus</p>
+            </button>
+            <!-- pay bill  -->
+            <button id="payBill" class="item-5 hover:border-[#0874f2] hover:border-3 w-[123px] h-[90px] py-[10px] px-5 flex flex-col justify-center items-center box-border border-1 border-gray-400 rounded-xl">
+                <img src="../Payoo-MFS-Resources/assets/purse1.png" alt="">
+                <p class="text-sm text-[#080808] opacity-70">Pay Bill</p>
+            </button>
+            <!-- transaction  -->
+            <button id="transaction" class="item-6 hover:border-[#0874f2] hover:border-3 w-[123px] h-[90px] py-[10px] px-5 flex flex-col justify-center items-center box-border border-1 border-gray-400 rounded-xl">
+                <img src="../Payoo-MFS-Resources/assets/transaction1.png" alt="">
+                <p class="text-sm text-[#080808]  opacity-70 ">Transaction</p>
+            </button>
+        </div>
+
+        <!-- Add Money  -->
+        <div id="forAddMoney" class="addmoney bg-gray-100 font px-4 py-8 ">
+            <p class="text-[18px] font-semibold opacity-90 mb-4">Add Money</p>
+            <form id="addMoney-form" action="" class="bg-white px-6 py-6 rounded-3xl flex flex-col gap-4">
+                
+
+                <div class="">
+                    <p class="text-[16px] font-medium text-[#080808] opacity-70 mb-3">Select Bank</p>
+                    <div class="w-[354px] bg-gray-100 rounded-3xl">
+                        <select name="Bank" id="Bank" class=" w-[314px] px-5 py-4 focus:outline-none">
+                            <option value="">Select Bank</option>
+                            <option value="">Islamic Bank</option>
+                            <option value="">AB Bank</option>
+                            <option value="">Sonali Bank</option>
+                            <option value="">Pubali Bank</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-[16px] font-medium text-[#080808] opacity-70  mb-3">Bank Account Number</p>
+                    <input type="number" id="bank-account-number" class="w-[354px] bg-gray-100 rounded-3xl px-5 py-4 focus:outline-none" name="Account" placeholder="Enter 11 digit account number">
+                </div>
+                <div>
+                    <p class="text-[16px] font-medium text-[#080808] opacity-70  mb-3">Amount to Add</p>
+                    <input type="number" id="add-amount" class="w-[354px] bg-gray-100 rounded-3xl px-5 py-4 focus:outline-none" name="amount" placeholder="Add amount to withdrow">
+                </div>
+                <div>
+                    <p class="text-[16px] font-medium text-[#080808] opacity-70  mb-3">4-Digit Pin </p>
+                    <input type="number" class="w-[354px] bg-gray-100 rounded-3xl px-5 py-4 focus:outline-none" name="pin" id="addMoney-pin" placeholder="Enter 4-digit pin">
+                </div>
+                <button id="addMoney-btn" class="w-[354px] bg-[#0874F2] text-white text-[20px] font-semibold rounded-3xl py-[14px] px-[126px]">Add Money</button>
+            </form>
+        </div>
+        
+        <!-- Cash Out  -->
+         
+        <div id="forCashOut" class="addmoney bg-gray-100 font px-4 py-8 ">
+            <p class="text-[18px] font-semibold opacity-90 mb-4">Cash Out</p>
+            <form id="cashOut-form" action="" class="bg-white px-6 py-6 rounded-3xl flex flex-col gap-4">
+                
+                <div>
+                    <p class="text-[16px] font-medium text-[#080808] opacity-70  mb-3">Agent Number</p>
+                    <input type="number" class="w-[354px] bg-gray-100 rounded-3xl px-5 py-4 focus:outline-none" name="Agent" id="agentNumber" placeholder="Enter 11 digit number">
+                </div>
+                <div>
+                    <p class="text-[16px] font-medium text-[#080808] opacity-70  mb-3">Amount</p>
+                    <input type="number" class="w-[354px] bg-gray-100 rounded-3xl px-5 py-4 focus:outline-none" name="amount" id="AddAmount" placeholder="Add amount to withdrow">
+                </div>
+                <div>
+                    <p class="text-[16px] font-medium text-[#080808] opacity-70  mb-3">Pin Number </p>
+                    <input type="number" class="w-[354px] bg-gray-100 rounded-3xl px-5 py-4 focus:outline-none" name="pin" id="cashOut-pin" placeholder="Enter 4-digit pin number">
+                </div>
+                <button id="cashout-btn" class="w-[354px] bg-[#0874F2] text-white text-[20px] font-semibold rounded-3xl py-[14px] px-[99px]">Withdraw Money</button>
+            </form>
+        </div>
+
+        <!-- Transfer  -->
+
+        <div id="forTransfer" class="addmoney bg-gray-100 font px-4 py-8 ">
+            <p class="text-[18px] font-semibold opacity-90 mb-4">Transfer Money</p>
+            <form id="transfer-form" action="" class="bg-white px-6 py-6 rounded-3xl flex flex-col gap-4">
+                
+                <div>
+                    <p class="text-[16px] font-medium text-[#080808] opacity-70  mb-3">User Account Number</p>
+                    <input type="number" class="w-[354px] bg-gray-100 rounded-3xl px-5 py-4 focus:outline-none" name="user" id="userAccount" placeholder="Enter 11 digit number">
+                </div>
+                <div>
+                    <p class="text-[16px] font-medium text-[#080808] opacity-70  mb-3">Amount</p>
+                    <input type="number" class="w-[354px] bg-gray-100 rounded-3xl px-5 py-4 focus:outline-none" name="amount" id="AddUserAmount" placeholder="Add amount to transfer">
+                </div>
+                <div>
+                    <p class="text-[16px] font-medium text-[#080808] opacity-70  mb-3">Pin Number </p>
+                    <input type="number" class="w-[354px] bg-gray-100 rounded-3xl px-5 py-4 focus:outline-none" name="pin" id="transfer-pin" placeholder="Enter 4-digit pin number">
+                </div>
+                <button class="w-[354px] bg-[#0874F2] text-white text-[20px] font-semibold rounded-3xl py-[14px] px-[131px]">Send Now</button>
+            </form>
+        </div>
+
+        <!-- Get Bonus  -->
+
+        <div id="forGetBonus" class="addmoney bg-gray-100 font px-4 py-8 ">
+            <p class="text-[18px] font-semibold opacity-90 mb-4">Get Bonus</p>
+            <form action="" class="bg-white px-6 py-6 rounded-3xl flex flex-col gap-4">
+                
+                <div>
+                    <p class="text-[16px] font-medium text-[#080808] opacity-70  mb-3">Enter Bonus Coupon</p>
+                    <input type="text" class="w-[354px] bg-gray-100 rounded-3xl px-5 py-4 focus:outline-none" name="Bonus" id="bonusCoupon" placeholder="Enter your coupon">
+                </div>
+                
+                <button class="w-[354px] bg-[#0874F2] text-white text-[20px] font-semibold rounded-3xl py-[14px] px-[99px]">Get Bonus</button>
+            </form>
+        </div>
+
+        <!-- Pay Bill  -->
+
+        <div id="forPayBill" class="addmoney bg-gray-100 font px-4 py-8 ">
+            <p class="text-[18px] font-semibold opacity-90 mb-4">Pay Bill</p>
+            <form action="" class="bg-white px-6 py-6 rounded-3xl flex flex-col gap-4">
+                
+
+                <div class="">
+                    <p class="text-[16px] font-medium text-[#080808] opacity-70 mb-3">Select To Pay</p>
+                    <div class="w-[354px] bg-gray-100 rounded-3xl">
+                        <select name="Bank" id="Pay" class=" w-[314px] px-5 py-4 focus:outline-none">
+                            <option value="">Electricity Bill</option>
+                            <option value="">Housr Rent</option>
+                            <option value="">Academic</option>
+                            <option value="">Water Bill</option>
+                            <option value="">Gas Bill</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-[16px] font-medium text-[#080808] opacity-70  mb-3">Biller Account Number</p>
+                    <input type="number" class="w-[354px] bg-gray-100 rounded-3xl px-5 py-4 focus:outline-none" name="Account" id="billerAccountNumber" placeholder="Enter 11 digit account number">
+                </div>
+                <div>
+                    <p class="text-[16px] font-medium text-[#080808] opacity-70  mb-3">Amount to Pay</p>
+                    <input type="number" class="w-[354px] bg-gray-100 rounded-3xl px-5 py-4 focus:outline-none" name="amount" id="addBillAmount" placeholder="Add amount to pay">
+                </div>
+                <div>
+                    <p class="text-[16px] font-medium text-[#080808] opacity-70  mb-3">Pin Number</p>
+                    <input type="number" class="w-[354px] bg-gray-100 rounded-3xl px-5 py-4 focus:outline-none" name="pin" id="payBill-pin" placeholder="Enter 4-digit pin">
+                </div>
+                <button class="w-[354px] bg-[#0874F2] text-white text-[20px] font-semibold rounded-3xl py-[14px] px-[126px]">Pay Now</button>
+            </form>
+        </div>
+
+        <!-- Transaction History  -->
+
+
+        <div id="transactionHistory" class="history bg-gray-100 px-6 py-7 font">
+            <div class="intro flex justify-between mb-[16px] ">
+                <p class="text-[18px] font-semibold">Transaction History</p>
+                <button id="viewAll" class="text-sm text-[#080808] hover:font-bold opacity-50">View All</button>
+            </div>
+            <div class="history-1 flex justify-between items-center rounded-[12px] bg-white py-3 px-4">
+                <div class="start flex gap-2 justify-center items-center">
+                    <img src="../Payoo-MFS-Resources/assets/wallet1.png" class="h-[45.5px] w-[45.5px] p-2 bg-slate-100 rounded-[50%]" alt="">
+                    <div class="peragraph">
+                        <p class="text-[16px] font-semibold text-[#080808] opacity-70">Electricity Bill</p>
+                        <p class="text-[12px] text-[#080808] opacity-70">Today 01:44 pm</p>
+                    </div>
+                </div>
+                <p><i class="fa-solid fa-ellipsis-vertical text-[#080808] opacity-70"></i></p>
+            </div>
+            <div class="history-2 my-3 flex justify-between items-center rounded-[12px] bg-white py-3 px-4">
+                <div class="start flex gap-2 justify-center items-center">
+                    <img src="../Payoo-MFS-Resources/assets/wallet1.png" class="h-[45.5px] w-[45.5px] p-2 bg-slate-100 rounded-[50%]" alt="">
+                    <div class="peragraph">
+                        <p class="text-[16px] font-semibold text-[#080808] opacity-70">Bank Deposit</p>
+                        <p class="text-[12px] text-[#080808] opacity-70">Today 12:30 pm</p>
+                    </div>
+                </div>
+                <p><i class="fa-solid fa-ellipsis-vertical"></i></p>
+            </div>
+            <div class="history-3 flex justify-between items-center rounded-[12px] bg-white py-3 px-4">
+                <div class="start flex gap-2 justify-center items-center">
+                    <img src="../Payoo-MFS-Resources/assets/wallet1.png" class="h-[45.5px] w-[45.5px] p-2 bg-slate-100 rounded-[50%]" alt="">
+                    <div class="peragraph">
+                        <p class="text-[16px] font-semibold text-[#080808] opacity-70">Mobile Recharge</p>
+                        <p class="text-[12px] text-[#080808] opacity-70">Today 12:20 pm</p>
+                    </div>
+                </div>
+                <p><i class="fa-solid fa-ellipsis-vertical"></i></p>
+            </div>
+            <div class="history-4 my-3 flex justify-between items-center rounded-[12px] bg-white py-3 px-4">
+                <div class="start flex gap-2 justify-center items-center">
+                    <img src="../Payoo-MFS-Resources/assets/wallet1.png" class="h-[45.5px] w-[45.5px] p-2 bg-slate-100 rounded-[50%]" alt="">
+                    <div class="peragraph">
+                        <p class="text-[16px] font-semibold text-[#080808] opacity-70">Gas Bill</p>
+                        <p class="text-[12px] text-[#080808] opacity-70">Today 11:40 am</p>
+                    </div>
+                </div>
+                <p><i class="fa-solid fa-ellipsis-vertical"></i></p>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+    document.getElementById ('logOut').addEventListener('click',function(){
+    const logout = document.getElementById('logOut');
+    logout.style.color = '#0874F2';
+
+    window.location.href="../HTML/1st.html"
+})
+    </script>
+    <script src="../Js/3rd.js"></script>
+    
+</body>
+</html>
